@@ -1229,6 +1229,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "corez"
+version = "0.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4df6f98652d30167eaeea34d77b730e07c8caba6df17bd4551842b9b8da01deb"
+
+[[package]]
 name = "cpufeatures"
 version = "0.2.17"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1431,7 +1437,7 @@ dependencies = [
  "tracing-subscriber",
  "zcash_local_net",
  "zcash_primitives",
- "zcash_protocol",
+ "zcash_protocol 0.7.2",
  "zebra-chain",
  "zingo-netutils",
  "zingo_common_components",
@@ -3335,12 +3341,12 @@ dependencies = [
  "tokio",
  "tracing",
  "tracing-subscriber",
- "zcash_address",
+ "zcash_address 0.10.1",
  "zcash_client_backend",
  "zcash_local_net",
  "zcash_primitives",
- "zcash_protocol",
- "zcash_transparent",
+ "zcash_protocol 0.7.2",
+ "zcash_transparent 0.7.0",
  "zebra-chain",
  "zingo-status 0.2.0 (registry+https://github.com/rust-lang/crates.io-index)",
  "zingo_common_components",
@@ -4109,14 +4115,14 @@ dependencies = [
  "tokio",
  "tonic",
  "tracing",
- "zcash_address",
+ "zcash_address 0.10.1",
  "zcash_client_backend",
- "zcash_encoding",
+ "zcash_encoding 0.3.0",
  "zcash_keys",
  "zcash_note_encryption",
  "zcash_primitives",
- "zcash_protocol",
- "zcash_transparent",
+ "zcash_protocol 0.7.2",
+ "zcash_transparent 0.7.0",
  "zingo-memo 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
  "zingo-netutils",
  "zingo-status 0.2.0 (registry+https://github.com/rust-lang/crates.io-index)",
@@ -8706,8 +8712,22 @@ dependencies = [
  "core2",
  "f4jumble",
  "proptest",
- "zcash_encoding",
- "zcash_protocol",
+ "zcash_encoding 0.3.0",
+ "zcash_protocol 0.7.2",
+]
+
+[[package]]
+name = "zcash_address"
+version = "0.11.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "355f3db1087875052b5ad0f9e7179a7e7794f0ae9cb1d6ab2b7db29f7b9a9b0b"
+dependencies = [
+ "bech32",
+ "bs58",
+ "corez",
+ "f4jumble",
+ "zcash_encoding 0.4.0",
+ "zcash_protocol 0.8.0",
 ]
 
 [[package]]
@@ -8765,14 +8785,14 @@ dependencies = [
  "trait-variant",
  "webpki-roots 1.0.6",
  "which",
- "zcash_address",
- "zcash_encoding",
+ "zcash_address 0.10.1",
+ "zcash_encoding 0.3.0",
  "zcash_keys",
  "zcash_note_encryption",
  "zcash_primitives",
- "zcash_protocol",
+ "zcash_protocol 0.7.2",
  "zcash_script",
- "zcash_transparent",
+ "zcash_transparent 0.6.4",
  "zip32",
  "zip321",
 ]
@@ -8784,6 +8804,17 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "bca38087e6524e5f51a5b0fb3fc18f36d7b84bf67b2056f494ca0c281590953d"
 dependencies = [
  "core2",
+ "nonempty",
+]
+
+[[package]]
+name = "zcash_encoding"
+version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1440921903cdb86133fb9e2fe800be488015db2939a30bedb413078a1acb0306"
+dependencies = [
+ "corez",
+ "hex",
  "nonempty",
 ]
 
@@ -8821,10 +8852,10 @@ dependencies = [
  "secrecy",
  "subtle",
  "tracing",
- "zcash_address",
- "zcash_encoding",
- "zcash_protocol",
- "zcash_transparent",
+ "zcash_address 0.10.1",
+ "zcash_encoding 0.3.0",
+ "zcash_protocol 0.7.2",
+ "zcash_transparent 0.6.4",
  "zip32",
 ]
 
@@ -8843,7 +8874,7 @@ dependencies = [
  "thiserror 1.0.69",
  "tokio",
  "tracing",
- "zcash_protocol",
+ "zcash_protocol 0.7.2",
  "zebra-chain",
  "zebra-node-services",
  "zebra-rpc",
@@ -8897,13 +8928,13 @@ dependencies = [
  "sha2 0.10.9",
  "subtle",
  "tracing",
- "zcash_address",
- "zcash_encoding",
+ "zcash_address 0.10.1",
+ "zcash_encoding 0.3.0",
  "zcash_note_encryption",
- "zcash_protocol",
+ "zcash_protocol 0.7.2",
  "zcash_script",
  "zcash_spec",
- "zcash_transparent",
+ "zcash_transparent 0.6.4",
  "zip32",
 ]
 
@@ -8945,6 +8976,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "zcash_protocol"
+version = "0.8.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "79ef3de16a4464a574591aa3e4ea875116372638307d7ae04415279ec187ba88"
+dependencies = [
+ "corez",
+ "document-features",
+ "hex",
+ "memuse",
+ "zcash_encoding 0.4.0",
+]
+
+[[package]]
 name = "zcash_script"
 version = "0.4.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -8972,9 +9016,9 @@ dependencies = [
 
 [[package]]
 name = "zcash_transparent"
-version = "0.6.3"
+version = "0.6.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5a9b7b4bc11d8bb20833d1b8ab6807f4dca941b381f1129e5bbd72a84e391991"
+checksum = "2cd0a5fdc55d2310e1788d379edf0d68aa735041c18773503366b3c1a6df138b"
 dependencies = [
  "bip32",
  "blake2b_simd",
@@ -8988,9 +9032,34 @@ dependencies = [
  "secp256k1 0.29.1",
  "sha2 0.10.9",
  "subtle",
- "zcash_address",
- "zcash_encoding",
- "zcash_protocol",
+ "zcash_address 0.10.1",
+ "zcash_encoding 0.3.0",
+ "zcash_protocol 0.7.2",
+ "zcash_script",
+ "zcash_spec",
+ "zip32",
+]
+
+[[package]]
+name = "zcash_transparent"
+version = "0.7.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9e9ad72051b49432acd56d44ab301bb6467bd70eb23faab3f35539e4ecf2733d"
+dependencies = [
+ "bip32",
+ "bs58",
+ "corez",
+ "document-features",
+ "getset",
+ "hex",
+ "nonempty",
+ "ripemd 0.1.3",
+ "secp256k1 0.29.1",
+ "sha2 0.10.9",
+ "subtle",
+ "zcash_address 0.11.0",
+ "zcash_encoding 0.4.0",
+ "zcash_protocol 0.8.0",
  "zcash_script",
  "zcash_spec",
  "zip32",
@@ -9048,14 +9117,14 @@ dependencies = [
  "tracing",
  "uint 0.10.0",
  "x25519-dalek",
- "zcash_address",
- "zcash_encoding",
+ "zcash_address 0.10.1",
+ "zcash_encoding 0.3.0",
  "zcash_history",
  "zcash_note_encryption",
  "zcash_primitives",
- "zcash_protocol",
+ "zcash_protocol 0.7.2",
  "zcash_script",
- "zcash_transparent",
+ "zcash_transparent 0.6.4",
 ]
 
 [[package]]
@@ -9090,7 +9159,7 @@ dependencies = [
  "tracing",
  "tracing-futures",
  "zcash_proofs",
- "zcash_protocol",
+ "zcash_protocol 0.7.2",
  "zebra-chain",
  "zebra-node-services",
  "zebra-script",
@@ -9187,12 +9256,12 @@ dependencies = [
  "tower 0.4.13",
  "tracing",
  "which",
- "zcash_address",
+ "zcash_address 0.10.1",
  "zcash_keys",
  "zcash_primitives",
- "zcash_protocol",
+ "zcash_protocol 0.7.2",
  "zcash_script",
- "zcash_transparent",
+ "zcash_transparent 0.6.4",
  "zebra-chain",
  "zebra-consensus",
  "zebra-network",
@@ -9363,10 +9432,10 @@ dependencies = [
  "shellwords",
  "tokio",
  "tracing-subscriber",
- "zcash_address",
+ "zcash_address 0.10.1",
  "zcash_client_backend",
  "zcash_keys",
- "zcash_protocol",
+ "zcash_protocol 0.7.2",
  "zingo_common_components",
  "zingolib",
  "zip32",
@@ -9377,10 +9446,10 @@ name = "zingo-memo"
 version = "0.1.0"
 dependencies = [
  "rand 0.8.5",
- "zcash_address",
- "zcash_encoding",
+ "zcash_address 0.10.1",
+ "zcash_encoding 0.3.0",
  "zcash_keys",
- "zcash_protocol",
+ "zcash_protocol 0.7.2",
 ]
 
 [[package]]
@@ -9389,9 +9458,9 @@ version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a4152c6c9ac701ef82b82deca2b5db7bbf70583c04031f97423bf9f850d74e4a"
 dependencies = [
- "zcash_address",
+ "zcash_address 0.10.1",
  "zcash_client_backend",
- "zcash_encoding",
+ "zcash_encoding 0.3.0",
  "zcash_keys",
  "zcash_primitives",
 ]
@@ -9423,7 +9492,7 @@ dependencies = [
  "serde_json",
  "thiserror 2.0.18",
  "zcash_client_backend",
- "zcash_encoding",
+ "zcash_encoding 0.3.0",
 ]
 
 [[package]]
@@ -9432,7 +9501,7 @@ version = "0.2.0"
 dependencies = [
  "byteorder",
  "zcash_primitives",
- "zcash_protocol",
+ "zcash_protocol 0.7.2",
 ]
 
 [[package]]
@@ -9443,7 +9512,7 @@ checksum = "4b345e3911479cf21dddf6027c8fb78010b787044d42461d6864dcc42620f159"
 dependencies = [
  "byteorder",
  "zcash_primitives",
- "zcash_protocol",
+ "zcash_protocol 0.7.2",
 ]
 
 [[package]]
@@ -9527,14 +9596,14 @@ dependencies = [
  "tracing",
  "tracing-subscriber",
  "webpki-roots 1.0.6",
- "zcash_address",
+ "zcash_address 0.10.1",
  "zcash_client_backend",
- "zcash_encoding",
+ "zcash_encoding 0.3.0",
  "zcash_keys",
  "zcash_primitives",
  "zcash_proofs",
- "zcash_protocol",
- "zcash_transparent",
+ "zcash_protocol 0.7.2",
+ "zcash_transparent 0.7.0",
  "zebra-chain",
  "zingo-memo 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
  "zingo-netutils",
@@ -9556,7 +9625,7 @@ dependencies = [
  "portpicker",
  "tempfile",
  "zcash_local_net",
- "zcash_protocol",
+ "zcash_protocol 0.7.2",
  "zebra-chain",
  "zingo_common_components",
  "zingo_test_vectors 0.0.1 (git+https://github.com/zingolabs/infrastructure.git?rev=for_zingolib_v3_release)",
@@ -9586,8 +9655,8 @@ dependencies = [
  "base64",
  "nom",
  "percent-encoding",
- "zcash_address",
- "zcash_protocol",
+ "zcash_address 0.10.1",
+ "zcash_protocol 0.7.2",
 ]
 
 [[package]]

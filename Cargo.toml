@@ -41,7 +41,7 @@ zcash_note_encryption = "0.4"
 zcash_primitives = "0.26"
 zcash_proofs = "0.26"
 zcash_protocol = "0.7"
-zcash_transparent = "0.6"
+zcash_transparent = "0.7"
 
 # Zebra
 zebra-chain = "5.0.0"
